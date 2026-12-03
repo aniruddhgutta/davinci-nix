@@ -94,11 +94,11 @@ buildFHSEnv {
     ++ [ davinci ];
 
   extraPreBwrapCmds = ''
-    mkdir -p ~/.local/share/DaVinciResolve/Extras || exit 1
+    mkdir -p "$HOME"/.local/share/DaVinciResolve/Extras || exit 1
   '';
 
   extraBwrapArgs = [
-    ''--bind "$HOME"/.local/share/DaVinciResolve/Extras /Extras''
+    ''--bind "$HOME"/.local/share/DaVinciResolve/Extras ${davinci}/Extras''
     "--dir ${plugdir}"
     "--ro-bind ${ffmpeg-encoder-plugin}/ffmpeg_encoder_plugin.dvcp ${plugdir}/ffmpeg_encoder_plugin.dvcp"
   ];

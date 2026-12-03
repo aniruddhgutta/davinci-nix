@@ -57,6 +57,7 @@ buildFHSEnv {
       libtool
       libuuid
       libxcrypt
+      libxcrypt-legacy
       libxkbcommon
       nspr
       ocl-icd

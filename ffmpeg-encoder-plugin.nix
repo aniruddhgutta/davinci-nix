@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "EdvinNilsson";
     repo = "ffmpeg_encoder_plugin";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-q37cA1GR2+qPzrJVrAN9uOqEmQ6ehPrmZWt+v4W94OE=";
   };
 
@@ -21,8 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ ffmpeg-full ];
 
   installPhase = ''
-    mkdir -p $out
-    cp ffmpeg_encoder_plugin.dvcp $out/
+    runHook preInstall
+    install -Dm755 ffmpeg_encoder_plugin.dvcp -t $out
+    runHook postInstall
   '';
 
   meta = {

@@ -1,24 +1,37 @@
 {
   description = "DaVinci Resolve Studio with FFmpeg encoder plugin";
 
-  # pin davinci-resolve to 21.1.1
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/bb9df0af54703bcf6566ee48df34bca033672849";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # only used for the stock Resolve install, keep it frozen
+    nixpkgs-pinned.url = "github:NixOS/nixpkgs/bb9df0af54703bcf6566ee48df34bca033672849";
+  };
 
   outputs =
-    { nixpkgs, ... }:
+    {
+      self,
+      nixpkgs,
+      nixpkgs-pinned,
+    }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs {
+      pinned = import nixpkgs-pinned {
         inherit system;
         config.allowUnfree = true;
       };
-      resolve = pkgs.callPackage ./package.nix { };
     in
     {
-      packages.${system} = {
-        default = resolve;
-        davinci-resolve-studio = resolve;
+      overlays.default = final: _: {
+        davinci-resolve-studio = final.callPackage ./package.nix {
+          davinci-pinned = pinned.davinci-resolve-studio.davinci;
+        };
       };
-      overlays.default = _: _: { davinci-resolve-studio = resolve; };
+
+      packages.${system}.default =
+        (import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [ self.overlays.default ];
+        }).davinci-resolve-studio;
     };
 }

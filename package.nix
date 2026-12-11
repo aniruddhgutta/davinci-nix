@@ -6,13 +6,13 @@
   writeText,
   bash,
   xkeyboard_config,
-  davinci-resolve-studio,
+  davinci-pinned,
 }:
 let
   ffmpeg-encoder-plugin = callPackage ./ffmpeg-encoder-plugin.nix { };
   plugdir = "/IOPlugins/ffmpeg_encoder_plugin.dvcp.bundle/Contents/Linux-x86-64";
 
-  davinci = davinci-resolve-studio.davinci.overrideAttrs (old: {
+  davinci = davinci-pinned.overrideAttrs (old: {
     postInstall = ''
       ${old.postInstall or ""}
       # ref: https://www.reddit.com/r/LinuxCrackSupport/comments/1vpucp8/davinci_resolve_studio_21xx_bypass_licence_guide
